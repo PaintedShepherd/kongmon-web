@@ -11,14 +11,19 @@
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Kongmon 3D Voxel</title>
-    <script type="module" crossorigin src="./assets/index-CKy4vcJg.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-rdoFAwXN.css">
+    <script type="module" crossorigin src="./assets/index-CDrI_FnW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C_0mM5X8.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="game"></div>
 
     <div id="ui-layer">
-      <button id="hud-pill" type="button"></button>
+      <div class="hud-top">
+        <button id="hud-pill" type="button"></button>
+        <button id="quest-btn" type="button">📜 Quests</button>
+      </div>
+
+      <div id="quest-toast" class="hidden" role="status"></div>
 
       <div id="joystick-base" class="hidden" aria-hidden="true">
         <div id="joystick-knob"></div>
@@ -36,6 +41,16 @@
             <button id="team-close" type="button">[X]</button>
           </div>
           <div id="team-list"></div>
+        </div>
+      </div>
+
+      <div id="quest-modal" class="modal hidden" role="dialog" aria-label="Questlog">
+        <div class="modal-card">
+          <div class="modal-head">
+            <span>📜 QUESTLOG — KONGA KAO</span>
+            <button id="quest-close" type="button">[X]</button>
+          </div>
+          <div id="quest-list"></div>
         </div>
       </div>
 
