@@ -11,8 +11,8 @@
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Kongmon 3D Voxel</title>
-    <script type="module" crossorigin src="./assets/index-DQmEnRFt.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C_0mM5X8.css">
+    <script type="module" crossorigin src="./assets/index-B7vJK9bH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CoMZF2-7.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="game"></div>
@@ -21,6 +21,7 @@
       <div class="hud-top">
         <button id="hud-pill" type="button"></button>
         <button id="quest-btn" type="button">📜 Quests</button>
+        <button id="map-btn" type="button">🗺️ Karte</button>
       </div>
 
       <div id="quest-toast" class="hidden" role="status"></div>
@@ -51,6 +52,16 @@
             <button id="quest-close" type="button">[X]</button>
           </div>
           <div id="quest-list"></div>
+        </div>
+      </div>
+
+      <div id="map-modal" class="modal hidden" role="dialog" aria-label="Weltkarte">
+        <div class="modal-card">
+          <div class="modal-head">
+            <span>🗺️ SCHNELLREISE — KONGA KAO</span>
+            <button id="map-close" type="button">[X]</button>
+          </div>
+          <div id="map-list"></div>
         </div>
       </div>
 
