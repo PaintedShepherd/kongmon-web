@@ -10,12 +10,51 @@
     <meta name="apple-mobile-web-app-title" content="Kongmon" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <title>Kongmon Rubin</title>
-    <script type="module" crossorigin src="./assets/index-A6sZ6ZNe.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-cJv5aNxb.css">
+    <title>Kongmon 3D Voxel</title>
+    <script type="module" crossorigin src="./assets/index-DEBwP54M.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CHFSFizX.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="game"></div>
+
+    <div id="ui-layer">
+      <button id="hud-pill" type="button"></button>
+
+      <div id="dialog-box" class="hidden" role="dialog" aria-live="polite">
+        <p id="dialog-text"></p>
+        <span class="dialog-caret">▼</span>
+      </div>
+
+      <div id="team-modal" class="modal hidden" role="dialog" aria-label="Dein Team">
+        <div class="modal-card">
+          <div class="modal-head">
+            <span>DEIN TEAM (Tippe = Anführer)</span>
+            <button id="team-close" type="button">[X]</button>
+          </div>
+          <div id="team-list"></div>
+        </div>
+      </div>
+
+      <div id="battle-hud" class="hidden">
+        <div class="status-box enemy-box">
+          <div id="enemy-name" class="status-title"></div>
+          <div class="hp-track"><div id="enemy-hp-fill" class="hp-fill"></div></div>
+          <div id="enemy-chance" class="status-sub"></div>
+        </div>
+
+        <div class="status-box player-box">
+          <div id="player-name" class="status-title"></div>
+          <div class="hp-track"><div id="player-hp-fill" class="hp-fill"></div></div>
+          <div id="player-stats" class="status-sub"></div>
+        </div>
+
+        <div class="battle-bottom">
+          <div id="battle-msg" class="battle-msg"></div>
+          <div id="battle-buttons" class="battle-buttons"></div>
+        </div>
+      </div>
+    </div>
+
     <button id="fullscreen-btn" type="button" title="Vollbild umschalten" aria-label="Vollbild umschalten">⛶</button>
   </body>
 </html>
