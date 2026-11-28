@@ -10,9 +10,12 @@
     <meta name="apple-mobile-web-app-title" content="Kongmon" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
     <title>Kongmon 3D Voxel</title>
-    <script type="module" crossorigin src="./assets/index-B7vJK9bH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CoMZF2-7.css">
+    <script type="module" crossorigin src="./assets/index--LRfetPd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CWxqMuYw.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="game"></div>
@@ -38,8 +41,8 @@
       <div id="team-modal" class="modal hidden" role="dialog" aria-label="Dein Team">
         <div class="modal-card">
           <div class="modal-head">
-            <span>DEIN TEAM (Tippe = Anführer)</span>
-            <button id="team-close" type="button">[X]</button>
+            <span>🐒 DEIN TEAM <small class="modal-sub">(Tippe = Anführer)</small></span>
+            <button id="team-close" class="modal-close" type="button" aria-label="Schließen">✕</button>
           </div>
           <div id="team-list"></div>
         </div>
@@ -49,7 +52,7 @@
         <div class="modal-card">
           <div class="modal-head">
             <span>📜 QUESTLOG — KONGA KAO</span>
-            <button id="quest-close" type="button">[X]</button>
+            <button id="quest-close" class="modal-close" type="button" aria-label="Schließen">✕</button>
           </div>
           <div id="quest-list"></div>
         </div>
@@ -59,7 +62,7 @@
         <div class="modal-card">
           <div class="modal-head">
             <span>🗺️ SCHNELLREISE — KONGA KAO</span>
-            <button id="map-close" type="button">[X]</button>
+            <button id="map-close" class="modal-close" type="button" aria-label="Schließen">✕</button>
           </div>
           <div id="map-list"></div>
         </div>
