@@ -3,12 +3,59 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#0f380f" />
-    <title>Kongmon</title>
-    <script type="module" crossorigin src="./assets/index-lu7Gt3GF.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-vwldJX_5.css">
+    <meta name="theme-color" content="#322d68" />
+    <title>Kongmon Advance</title>
+    <script type="module" crossorigin src="./assets/index-D936H_Gn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-uh_JYj92.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
-    <div id="game"></div>
+    <main id="emulator" aria-label="Kongmon GBA Emulator">
+      <div class="shoulder-row">
+        <button id="btn-l" class="shoulder-btn" type="button" aria-label="L-Taste (Rennen)">L</button>
+        <div class="speaker-grille" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <button id="btn-r" class="shoulder-btn" type="button" aria-label="R-Taste (Prüfen)">R</button>
+      </div>
+
+      <section class="console-body">
+        <div class="dpad-zone">
+          <div id="dpad" class="dpad" data-dir="" role="group" aria-label="Steuerkreuz">
+            <div class="dpad-arm dpad-up">▲</div>
+            <div class="dpad-arm dpad-right">▶</div>
+            <div class="dpad-arm dpad-down">▼</div>
+            <div class="dpad-arm dpad-left">◀</div>
+            <div class="dpad-center"></div>
+          </div>
+        </div>
+
+        <div class="screen-bezel">
+          <div class="bezel-top">
+            <div class="power-indicator">
+              <span class="power-led" aria-hidden="true"></span>
+              <span class="power-text">POWER</span>
+            </div>
+          </div>
+          <div class="screen-frame">
+            <div id="game"></div>
+          </div>
+          <div class="bezel-bottom">
+            <span class="brand-title">KONGMON <em>ADVANCE</em></span>
+          </div>
+        </div>
+
+        <div class="ab-zone">
+          <div class="ab-cluster">
+            <button id="btn-b" class="round-btn btn-b" type="button" aria-label="B-Knopf (Rennen / Zurück)">B</button>
+            <button id="btn-a" class="round-btn btn-a" type="button" aria-label="A-Knopf (Prüfen / Weiter)">A</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="meta-row">
+        <button id="btn-select" class="pill-btn" type="button">SELECT</button>
+        <button id="btn-start" class="pill-btn" type="button">START</button>
+      </div>
+    </main>
   </body>
 </html>
