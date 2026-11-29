@@ -6,9 +6,9 @@
     <title>Kongmon Welt-Editor — Region Aethel</title>
     <meta name="description" content="Interaktiver 2D/3D-Welteditor für Kongmon. Baue Terrain, Gebäude, NPCs und Kongmon und committe direkt ins Repository." />
     <link rel="icon" type="image/png" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/editor-CR90-Ix6.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/voxelModels-B2ercBVq.js">
-    <link rel="stylesheet" crossorigin href="./assets/editor-D3eyCdfn.css">
+    <script type="module" crossorigin src="./assets/editor-LeoNbBwb.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/voxelModels-ClWpR3gz.js">
+    <link rel="stylesheet" crossorigin href="./assets/editor-BYY-IgN5.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <header class="ed-topbar">
@@ -33,7 +33,12 @@
 
     <main class="ed-workspace">
       <div class="ed-viewport-row">
-        <section class="ed-canvas-wrap">
+        <div class="ed-view-switch" role="group" aria-label="Ansicht umschalten">
+          <button id="view-2d-btn" type="button" class="is-active">🗺️ 2D Karte</button>
+          <button id="view-3d-btn" type="button">🧊 3D Ansicht</button>
+        </div>
+
+        <section id="view-2d-wrap" class="ed-canvas-wrap">
           <canvas id="map-canvas"></canvas>
 
           <div class="ed-zoom-controls">
@@ -50,51 +55,38 @@
           </div>
         </section>
 
-        <aside id="preview-pane" class="ed-preview-pane" aria-label="3D-Vorschau">
-          <div class="ed-preview-head">
-            <span>🧊 3D Voxel-Ansicht (Live)</span>
-            <div class="ed-preview-actions">
-              <button id="preview-refresh-btn" class="ed-btn ed-btn-sm" type="button" title="Ansicht aktualisieren">↻</button>
-            </div>
-          </div>
+        <section id="preview-pane" class="ed-preview-pane hidden" aria-label="3D-Ansicht">
           <div id="preview-3d-mount" class="ed-preview-mount"></div>
-          <div class="ed-preview-hint">Ziehen = Drehen · Mausrad = Zoom · Klick auf Karte aktualisiert Ausschnitt</div>
-        </aside>
+          <button id="preview-refresh-btn" class="ed-btn ed-btn-sm ed-preview-refresh" type="button" title="3D-Ansicht aktualisieren">↻</button>
+          <div class="ed-preview-hint">Ziehen = Drehen · Mausrad = Zoom · Klick = Asset platzieren/malen</div>
+        </section>
       </div>
 
-      <aside class="ed-sidebar" aria-label="Werkzeuge und Assets">
-        <section class="ed-panel ed-dock-tools">
-          <h2 class="ed-panel-title">Werkzeug</h2>
-          <div id="tool-grid" class="ed-tool-grid"></div>
-        </section>
+      <footer class="ed-bottom-dock" aria-label="Kategorien und Assets">
+        <div class="ed-cat-row">
+          <div id="category-bar" class="ed-cat-bar" role="tablist" aria-label="Kategorien"></div>
 
-        <section id="brush-options-panel" class="ed-panel ed-dock-brush">
-          <h2 class="ed-panel-title">Pinsel &amp; Höhe</h2>
-          <div class="ed-row">
-            <span class="ed-label">Größe</span>
+          <div id="brush-options-panel" class="ed-brush-inline">
             <div id="size-group" class="ed-segmented">
               <button type="button" data-size="1" class="is-active">1×1</button>
               <button type="button" data-size="3">3×3</button>
               <button type="button" data-size="5">5×5</button>
             </div>
-          </div>
-          <div class="ed-row ed-row-col">
-            <span class="ed-label">Höhe</span>
-            <div id="elev-mode-group" class="ed-segmented ed-segmented-full">
+            <div id="elev-mode-group" class="ed-segmented">
               <button type="button" data-elev-mode="keep" class="is-active">Gleich</button>
               <button type="button" data-elev-mode="set">Setzen</button>
               <button type="button" data-elev-mode="raise">+1</button>
               <button type="button" data-elev-mode="lower">-1</button>
             </div>
+            <div id="elev-value-row" class="ed-elev-slider-inline hidden">
+              <span>H:<strong id="elev-val-label">1</strong></span>
+              <input id="elev-slider" type="range" min="0" max="12" value="1" />
+            </div>
           </div>
-          <div id="elev-value-row" class="ed-row hidden">
-            <span class="ed-label">Ziel-Höhe: <strong id="elev-val-label">1</strong></span>
-            <input id="elev-slider" type="range" min="0" max="12" value="1" />
-          </div>
-        </section>
+        </div>
 
-        <section id="context-panel" class="ed-panel ed-panel-grow"></section>
-      </aside>
+        <div id="context-panel" class="ed-asset-strip"></div>
+      </footer>
     </main>
 
     <!-- Save & Commit Modal -->
