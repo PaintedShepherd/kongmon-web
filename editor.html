@@ -6,22 +6,20 @@
     <title>Kongmon Welt-Editor — Region Aethel</title>
     <meta name="description" content="Interaktiver 2D/3D-Welteditor für Kongmon. Baue Terrain, Gebäude, NPCs und Kongmon und committe direkt ins Repository." />
     <link rel="icon" type="image/png" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/editor-B-BLtsIh.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/voxelModels-BzyTj0rw.js">
-    <link rel="stylesheet" crossorigin href="./assets/editor-CFpZat_V.css">
+    <script type="module" crossorigin src="./assets/editor-BiZVjWei.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/voxelModels-B2ercBVq.js">
+    <link rel="stylesheet" crossorigin href="./assets/editor-BwHieiPE.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <header class="ed-topbar">
       <div class="ed-topbar-left">
         <a class="ed-back-link" href="./index.html" title="Zurück zum Spiel">← Spiel</a>
         <h1 class="ed-title">Kongmon Welt-Editor</h1>
-        <select id="jump-select" class="ed-select" aria-label="Ort anspringen"></select>
       </div>
 
       <div class="ed-topbar-center">
         <button id="undo-btn" class="ed-btn" type="button" title="Rückgängig (Strg+Z)" disabled>↶ Rückgängig</button>
         <button id="redo-btn" class="ed-btn" type="button" title="Wiederholen (Strg+Y)" disabled>↷</button>
-        <button id="preview-toggle-btn" class="ed-btn" type="button" title="3D-Vorschau ein-/ausblenden">🧊 3D-Vorschau</button>
       </div>
 
       <div class="ed-topbar-right">
@@ -30,6 +28,8 @@
         <button id="save-btn" class="ed-btn ed-btn-primary" type="button">💾 Speichern &amp; Committen</button>
       </div>
     </header>
+
+    <nav id="jump-bar" class="ed-jump-bar" aria-label="Schnellsprung zu Orten"></nav>
 
     <main class="ed-workspace">
       <aside class="ed-sidebar" aria-label="Werkzeuge">
@@ -48,14 +48,14 @@
               <button type="button" data-size="5">5×5</button>
             </div>
           </div>
-          <div class="ed-row">
+          <div class="ed-row ed-row-col">
             <span class="ed-label">Höhe</span>
-            <select id="elev-mode" class="ed-select">
-              <option value="keep">Beibehalten</option>
-              <option value="set">Fest setzen</option>
-              <option value="raise">+1 Heben</option>
-              <option value="lower">-1 Senken</option>
-            </select>
+            <div id="elev-mode-group" class="ed-segmented ed-segmented-full">
+              <button type="button" data-elev-mode="keep" class="is-active">Gleich</button>
+              <button type="button" data-elev-mode="set">Setzen</button>
+              <button type="button" data-elev-mode="raise">+1</button>
+              <button type="button" data-elev-mode="lower">-1</button>
+            </div>
           </div>
           <div id="elev-value-row" class="ed-row hidden">
             <span class="ed-label">Ziel-Höhe: <strong id="elev-val-label">1</strong></span>
@@ -83,12 +83,11 @@
         </div>
       </section>
 
-      <aside id="preview-pane" class="ed-preview-pane hidden" aria-label="3D-Vorschau">
+      <aside id="preview-pane" class="ed-preview-pane" aria-label="3D-Vorschau">
         <div class="ed-preview-head">
-          <span>3D Voxel-Vorschau</span>
+          <span>🧊 3D Voxel-Ansicht (Live)</span>
           <div class="ed-preview-actions">
             <button id="preview-refresh-btn" class="ed-btn ed-btn-sm" type="button" title="Ansicht aktualisieren">↻</button>
-            <button id="preview-close-btn" class="ed-btn ed-btn-sm" type="button" title="Schließen">✕</button>
           </div>
         </div>
         <div id="preview-3d-mount" class="ed-preview-mount"></div>
