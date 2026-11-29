@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Kongmon Welt-Editor — Region Aethel</title>
+    <meta name="description" content="Interaktiver 2D/3D-Welteditor für Kongmon. Baue Terrain, Gebäude, NPCs und Kongmon und committe direkt ins Repository." />
+    <link rel="icon" type="image/png" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/editor-B-BLtsIh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/voxelModels-BzyTj0rw.js">
+    <link rel="stylesheet" crossorigin href="./assets/editor-CFpZat_V.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <header class="ed-topbar">
+      <div class="ed-topbar-left">
+        <a class="ed-back-link" href="./index.html" title="Zurück zum Spiel">← Spiel</a>
+        <h1 class="ed-title">Kongmon Welt-Editor</h1>
+        <select id="jump-select" class="ed-select" aria-label="Ort anspringen"></select>
+      </div>
+
+      <div class="ed-topbar-center">
+        <button id="undo-btn" class="ed-btn" type="button" title="Rückgängig (Strg+Z)" disabled>↶ Rückgängig</button>
+        <button id="redo-btn" class="ed-btn" type="button" title="Wiederholen (Strg+Y)" disabled>↷</button>
+        <button id="preview-toggle-btn" class="ed-btn" type="button" title="3D-Vorschau ein-/ausblenden">🧊 3D-Vorschau</button>
+      </div>
+
+      <div class="ed-topbar-right">
+        <span id="repo-status-badge" class="ed-status-badge">Prüfe Repo…</span>
+        <button id="more-btn" class="ed-btn" type="button" title="Export / Import / Zurücksetzen">⋯</button>
+        <button id="save-btn" class="ed-btn ed-btn-primary" type="button">💾 Speichern &amp; Committen</button>
+      </div>
+    </header>
+
+    <main class="ed-workspace">
+      <aside class="ed-sidebar" aria-label="Werkzeuge">
+        <section class="ed-panel">
+          <h2 class="ed-panel-title">Werkzeug</h2>
+          <div id="tool-grid" class="ed-tool-grid"></div>
+        </section>
+
+        <section id="brush-options-panel" class="ed-panel">
+          <h2 class="ed-panel-title">Pinsel &amp; Höhe</h2>
+          <div class="ed-row">
+            <span class="ed-label">Größe</span>
+            <div id="size-group" class="ed-segmented">
+              <button type="button" data-size="1" class="is-active">1×1</button>
+              <button type="button" data-size="3">3×3</button>
+              <button type="button" data-size="5">5×5</button>
+            </div>
+          </div>
+          <div class="ed-row">
+            <span class="ed-label">Höhe</span>
+            <select id="elev-mode" class="ed-select">
+              <option value="keep">Beibehalten</option>
+              <option value="set">Fest setzen</option>
+              <option value="raise">+1 Heben</option>
+              <option value="lower">-1 Senken</option>
+            </select>
+          </div>
+          <div id="elev-value-row" class="ed-row hidden">
+            <span class="ed-label">Ziel-Höhe: <strong id="elev-val-label">1</strong></span>
+            <input id="elev-slider" type="range" min="0" max="12" value="1" />
+          </div>
+        </section>
+
+        <section id="context-panel" class="ed-panel ed-panel-grow"></section>
+      </aside>
+
+      <section class="ed-canvas-wrap">
+        <canvas id="map-canvas"></canvas>
+
+        <div class="ed-zoom-controls">
+          <button id="zoom-in-btn" class="ed-icon-btn" type="button" title="Hineinzoomen">+</button>
+          <button id="zoom-out-btn" class="ed-icon-btn" type="button" title="Herauszoomen">−</button>
+          <button id="center-btn" class="ed-icon-btn" type="button" title="Auf Hanami-Dorf zentrieren">⌖</button>
+        </div>
+
+        <div id="status-bar" class="ed-statusbar">
+          <span id="coord-readout">X: 500 · Z: 840</span>
+          <span id="tile-readout">Gras · Höhe 1</span>
+          <span id="region-readout">Hanami-Dorf</span>
+          <span id="changes-readout">0 Änderungen</span>
+        </div>
+      </section>
+
+      <aside id="preview-pane" class="ed-preview-pane hidden" aria-label="3D-Vorschau">
+        <div class="ed-preview-head">
+          <span>3D Voxel-Vorschau</span>
+          <div class="ed-preview-actions">
+            <button id="preview-refresh-btn" class="ed-btn ed-btn-sm" type="button" title="Ansicht aktualisieren">↻</button>
+            <button id="preview-close-btn" class="ed-btn ed-btn-sm" type="button" title="Schließen">✕</button>
+          </div>
+        </div>
+        <div id="preview-3d-mount" class="ed-preview-mount"></div>
+        <div class="ed-preview-hint">Ziehen = Drehen · Mausrad = Zoom · Klick auf Karte aktualisiert Ausschnitt</div>
+      </aside>
+    </main>
+
+    <!-- Save & Commit Modal -->
+    <div id="save-modal" class="ed-modal hidden" role="dialog" aria-modal="true" aria-label="Welt speichern und committen">
+      <div class="ed-modal-card">
+        <div class="ed-modal-head">
+          <span>💾 Welt speichern &amp; ins Repo committen</span>
+          <button id="save-modal-close" class="ed-icon-btn" type="button">✕</button>
+        </div>
+        <div class="ed-modal-body">
+          <p id="save-summary" class="ed-summary-text"></p>
+
+          <label class="ed-field">
+            <span>Commit-Nachricht</span>
+            <input id="commit-msg-input" type="text" placeholder="world: Region Aethel angepasst" />
+          </label>
+
+          <div id="local-git-section">
+            <label class="ed-checkbox">
+              <input id="git-push-check" type="checkbox" />
+              <span>Nach dem Commit auch zu GitHub pushen (<code>git push</code>)</span>
+            </label>
+          </div>
+
+          <div id="github-api-section" class="hidden">
+            <p class="ed-hint-box">
+              Kein lokaler Vite-Dev-Server aktiv. Du kannst direkt über die GitHub-API in
+              <code>PaintedShepherd/kongmon</code> committen (löst Auto-Deploy aus).
+            </p>
+            <label class="ed-field">
+              <span>GitHub Personal Access Token (Contents: Read &amp; Write)</span>
+              <input id="gh-token-input" type="password" placeholder="github_pat_..." autocomplete="off" />
+            </label>
+            <div class="ed-grid-2">
+              <label class="ed-field">
+                <span>Repo (Owner/Name)</span>
+                <input id="gh-repo-input" type="text" value="PaintedShepherd/kongmon" />
+              </label>
+              <label class="ed-field">
+                <span>Branch</span>
+                <input id="gh-branch-input" type="text" value="main" />
+              </label>
+            </div>
+          </div>
+
+          <div id="save-feedback" class="ed-feedback hidden"></div>
+        </div>
+        <div class="ed-modal-foot">
+          <button id="save-cancel-btn" class="ed-btn" type="button">Abbrechen</button>
+          <button id="save-confirm-btn" class="ed-btn ed-btn-primary" type="button">Jetzt committen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- More / JSON Export & Reset Modal -->
+    <div id="more-modal" class="ed-modal hidden" role="dialog" aria-modal="true" aria-label="Erweiterte Optionen">
+      <div class="ed-modal-card">
+        <div class="ed-modal-head">
+          <span>⚙️ Welt-Daten verwalten</span>
+          <button id="more-modal-close" class="ed-icon-btn" type="button">✕</button>
+        </div>
+        <div class="ed-modal-body">
+          <div class="ed-action-stack">
+            <button id="export-json-btn" class="ed-btn" type="button">⬇️ worldOverrides.json herunterladen</button>
+            <label class="ed-btn ed-file-btn">
+              ⬆️ JSON-Datei importieren
+              <input id="import-json-input" type="file" accept=".json,application/json" hidden />
+            </label>
+            <button id="reset-world-btn" class="ed-btn ed-btn-danger" type="button">🗑️ Alle Änderungen verwerfen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="editor-toast" class="ed-toast hidden" role="status"></div>
+
+  </body>
+</html>
