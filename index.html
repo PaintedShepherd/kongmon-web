@@ -11,9 +11,9 @@
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Kongmon 3D Voxel</title>
-    <script type="module" crossorigin src="./assets/main-ByOPS1zq.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/voxelModels-9pDgUveN.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-BNF8Uwt2.css">
+    <script type="module" crossorigin src="./assets/main-DWNy0pug.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/voxelModels-Df09Liz0.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-C8GSj71h.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="game"></div>
@@ -24,6 +24,7 @@
         <button id="quest-btn" type="button">📜 Quests</button>
         <button id="map-btn" type="button">🗺️ Karte</button>
         <button id="breed-btn" type="button">🧬 Zucht</button>
+        <button id="shop-btn" type="button">🧢 Kappen</button>
         <a id="editor-link-btn" href="./editor.html" title="Welt-Editor öffnen">🛠️ Editor</a>
         <span id="app-version" class="hud-version"></span>
       </div>
@@ -80,6 +81,17 @@
           <div id="breed-action"></div>
           <div id="breed-result" class="hidden"></div>
           <div id="breed-list"></div>
+        </div>
+      </div>
+
+      <div id="shop-modal" class="modal hidden" role="dialog" aria-label="Klamotten-Shop">
+        <div class="modal-card">
+          <div class="modal-head">
+            <span>🧢 KLAMOTTEN-SHOP — KAPPEN</span>
+            <button id="shop-close" type="button">[X]</button>
+          </div>
+          <div id="shop-balance"></div>
+          <div id="shop-list"></div>
         </div>
       </div>
 
