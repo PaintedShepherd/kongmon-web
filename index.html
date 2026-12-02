@@ -11,9 +11,9 @@
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Kongmon 3D Voxel</title>
-    <script type="module" crossorigin src="./assets/main-twMKSDlS.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/voxelModels-DA0gvysk.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-B6RUfnyL.css">
+    <script type="module" crossorigin src="./assets/main-pqgocGbu.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/voxelModels-DfKNKUX9.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-BNF8Uwt2.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="game"></div>
@@ -23,6 +23,7 @@
         <button id="hud-pill" type="button"></button>
         <button id="quest-btn" type="button">📜 Quests</button>
         <button id="map-btn" type="button">🗺️ Karte</button>
+        <button id="breed-btn" type="button">🧬 Zucht</button>
         <a id="editor-link-btn" href="./editor.html" title="Welt-Editor öffnen">🛠️ Editor</a>
         <span id="app-version" class="hud-version"></span>
       </div>
@@ -66,6 +67,19 @@
             <button id="map-close" type="button">[X]</button>
           </div>
           <div id="map-list"></div>
+        </div>
+      </div>
+
+      <div id="breed-modal" class="modal hidden" role="dialog" aria-label="Kongmon-Zucht">
+        <div class="modal-card">
+          <div class="modal-head">
+            <span>🧬 KONGMON-ZUCHT (Wähle 2 Eltern)</span>
+            <button id="breed-close" type="button">[X]</button>
+          </div>
+          <div id="breed-slots"></div>
+          <div id="breed-action"></div>
+          <div id="breed-result" class="hidden"></div>
+          <div id="breed-list"></div>
         </div>
       </div>
 
