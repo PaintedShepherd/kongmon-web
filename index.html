@@ -11,9 +11,9 @@
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Kongmon 3D Voxel</title>
-    <script type="module" crossorigin src="./assets/main-CwkxmLBv.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/voxelModels-B9h1i1GU.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-C8GSj71h.css">
+    <script type="module" crossorigin src="./assets/main-B6Kzfmcj.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/voxelModels-vnPtkssw.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-BnV7BhDU.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="game"></div>
@@ -24,7 +24,11 @@
         <button id="quest-btn" type="button">📜 Quests</button>
         <button id="map-btn" type="button">🗺️ Karte</button>
         <button id="breed-btn" type="button">🧬 Zucht</button>
-        <button id="shop-btn" type="button">🧢 Kappen</button>
+        <button id="dex-btn" type="button">📖 Kongdex</button>
+        <span id="compass" class="hidden" aria-hidden="true">➤ <small></small></span>
+        <button id="shop-btn" type="button">🧢 Shop</button>
+        <button id="audio-btn" type="button" title="Ton an/aus" aria-label="Ton an/aus">🔊</button>
+        <button id="settings-btn" type="button" title="Einstellungen" aria-label="Einstellungen">⚙️</button>
         <a id="editor-link-btn" href="./editor.html" title="Welt-Editor öffnen">🛠️ Editor</a>
         <span id="app-version" class="hud-version"></span>
       </div>
@@ -64,10 +68,24 @@
       <div id="map-modal" class="modal hidden" role="dialog" aria-label="Weltkarte">
         <div class="modal-card">
           <div class="modal-head">
-            <span>🗺️ SCHNELLREISE — KONGA KAO</span>
+            <span>🗺️ INSELKARTE — KONGA KAO</span>
             <button id="map-close" type="button">[X]</button>
           </div>
+          <canvas id="map-canvas" width="320" height="200"></canvas>
+          <div id="map-hint"></div>
           <div id="map-list"></div>
+        </div>
+      </div>
+
+      <div id="dex-modal" class="modal hidden" role="dialog" aria-label="Kongdex">
+        <div class="modal-card">
+          <div class="modal-head">
+            <span>📖 KONGDEX — KONGA KAO</span>
+            <button id="dex-close" type="button">[X]</button>
+          </div>
+          <div id="dex-progress"></div>
+          <div id="dex-list"></div>
+          <div id="dex-detail" class="hidden"></div>
         </div>
       </div>
 
@@ -80,18 +98,71 @@
           <div id="breed-slots"></div>
           <div id="breed-action"></div>
           <div id="breed-result" class="hidden"></div>
+          <div id="breed-controls">
+            <select id="breed-sort" aria-label="Sortierung">
+              <option value="team">Sortierung: Team</option>
+              <option value="level-desc">Level ↓</option>
+              <option value="level-asc">Level ↑</option>
+              <option value="name">Name A–Z</option>
+            </select>
+            <select id="breed-filter" aria-label="Typ-Filter">
+              <option value="all">Typ: Alle</option>
+              <option value="Pfadfinder">Pfadfinder</option>
+              <option value="Dschungel">Dschungel</option>
+              <option value="Wasser">Wasser</option>
+              <option value="Nebel">Nebel</option>
+              <option value="Glut">Glut</option>
+              <option value="Flug">Flug</option>
+            </select>
+          </div>
           <div id="breed-list"></div>
         </div>
       </div>
 
-      <div id="shop-modal" class="modal hidden" role="dialog" aria-label="Klamotten-Shop">
+      <div id="shop-modal" class="modal hidden" role="dialog" aria-label="Kong-Shop">
         <div class="modal-card">
           <div class="modal-head">
-            <span>🧢 KLAMOTTEN-SHOP — KAPPEN</span>
+            <span>🛒 KONG-SHOP</span>
             <button id="shop-close" type="button">[X]</button>
+          </div>
+          <div id="shop-tabs">
+            <button type="button" data-tab="caps">🧢 Kappen</button>
+            <button type="button" data-tab="items">🎒 Items</button>
           </div>
           <div id="shop-balance"></div>
           <div id="shop-list"></div>
+        </div>
+      </div>
+
+      <div id="settings-modal" class="modal hidden" role="dialog" aria-label="Einstellungen">
+        <div class="modal-card">
+          <div class="modal-head">
+            <span>⚙️ EINSTELLUNGEN</span>
+            <button id="settings-close" type="button">[X]</button>
+          </div>
+          <div class="settings-group">
+            <label class="settings-label">Grafikqualität</label>
+            <select id="set-pixel-ratio">
+              <option value="0.75">Niedrig (0.75x)</option>
+              <option value="1">Mittel (1x)</option>
+              <option value="1.5">Hoch (1.5x)</option>
+            </select>
+          </div>
+          <div class="settings-group">
+            <label class="settings-toggle"><input type="checkbox" id="set-shadows" /> Schatten</label>
+            <label class="settings-toggle"><input type="checkbox" id="set-particles" /> Wetterpartikel</label>
+          </div>
+          <div class="settings-group">
+            <label class="settings-label">Joystick-Größe: <span id="set-joysize-val">100%</span></label>
+            <input type="range" id="set-joysize" min="60" max="160" step="10" value="100" />
+            <label class="settings-label">Joystick-Empfindlichkeit: <span id="set-joysens-val">100%</span></label>
+            <input type="range" id="set-joysens" min="50" max="150" step="10" value="100" />
+          </div>
+          <div class="settings-group">
+            <label class="settings-label">Lautstärke: <span id="set-volume-val">60%</span></label>
+            <input type="range" id="set-volume" min="0" max="100" step="5" value="60" />
+            <label class="settings-toggle"><input type="checkbox" id="set-muted" /> Ton stummschalten</label>
+          </div>
         </div>
       </div>
 
