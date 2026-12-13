@@ -11,9 +11,9 @@
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Kongmon 3D Voxel</title>
-    <script type="module" crossorigin src="./assets/main-B6Kzfmcj.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/voxelModels-vnPtkssw.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-BnV7BhDU.css">
+    <script type="module" crossorigin src="./assets/main-BAEBnCWQ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/voxelModels-UAndE_DT.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-xSPqeb7-.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="game"></div>
@@ -162,6 +162,56 @@
             <label class="settings-label">Lautstärke: <span id="set-volume-val">60%</span></label>
             <input type="range" id="set-volume" min="0" max="100" step="5" value="60" />
             <label class="settings-toggle"><input type="checkbox" id="set-muted" /> Ton stummschalten</label>
+          </div>
+          <div class="settings-group settings-help">
+            <label class="settings-label">❓ Steuerung &amp; Hilfe</label>
+            <ul class="help-list">
+              <li><strong>Touch / Handy:</strong> Links ziehen = Laufen (Joystick), Tippen auf Objekte/NPCs = Interagieren.</li>
+              <li><strong>Tastatur:</strong> <code>WASD</code> oder Pfeiltasten = Bewegen, <code>Leertaste</code> / <code>E</code> = Interagieren.</li>
+              <li><strong>Vertrauen:</strong> Im Kampf Beeren anbieten, Kraulen oder Leckerlis geben – bei 100% kommt das Kongmon freiwillig mit!</li>
+              <li><strong>Tipp:</strong> Bei Problemen mit der Sichtbarkeit einfach im Menü oben auf Karte, Quests oder Einstellungen tippen.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="title-screen" class="title-screen" role="dialog" aria-label="Titelbildschirm">
+        <div class="title-card">
+          <div class="title-badge">3D VOXEL ABENTEUER</div>
+          <h1 class="title-logo">🐒 KONGMON</h1>
+          <p class="title-sub">Die Insel von Konga Kao</p>
+          <p class="title-slogan">„Nimm sie mit — nicht gefangen.“</p>
+          <div class="title-actions">
+            <button id="title-continue-btn" type="button" class="title-btn title-btn-primary hidden">▶️ Fortsetzen</button>
+            <button id="title-new-btn" type="button" class="title-btn title-btn-secondary">✨ Neues Spiel</button>
+          </div>
+          <p class="title-hint">Touch &amp; Tastatur · Hoch- &amp; Querformat</p>
+        </div>
+      </div>
+
+      <div id="tutorial-banner" class="tutorial-banner hidden" role="status" aria-live="polite">
+        <div class="tutorial-content">
+          <strong id="tutorial-title"></strong>
+          <p id="tutorial-text"></p>
+        </div>
+        <div class="tutorial-actions">
+          <button id="tutorial-ok-btn" type="button">Verstanden</button>
+          <button id="tutorial-skip-btn" type="button" class="tutorial-skip">Alle überspringen</button>
+        </div>
+      </div>
+
+            <div id="ending-modal" class="modal hidden" role="dialog" aria-label="Entscheidung am Vulkan-Krater">
+        <div class="modal-card">
+          <div class="modal-head">
+            <span>👑 KRONE DER KRONEN — ENTSCHEIDUNG</span>
+          </div>
+          <p style="font-size:13px;line-height:1.45;margin:8px 0 14px;">
+            Schatten-Kong ist besiegt und alle 8 Kronenfasern liegen vor dir.
+            Der Urwaldriese unter Konga Kao regt sich – wie entscheidest du?
+          </p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button id="ending-destroy-btn" type="button" class="title-btn title-btn-secondary">🔥 Fasern vernichten (Riese schläft in Frieden)</button>
+            <button id="ending-unite-btn" type="button" class="title-btn title-btn-primary">👑 Fasern vereinen &amp; mit den Kolonien verhandeln</button>
           </div>
         </div>
       </div>
